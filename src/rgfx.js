@@ -6,8 +6,7 @@
 //
 // One kind of picture, the image: frames of w x h pixels, 1 to 256 each way,
 // stored back to back. A game decides how it uses an image: as a sprite
-// (Sprite.image_offset, frame n at n x w x h pixels) or, when it is 8 x 8 or
-// 16 x 16, as the tiles of a tile layer (TileLayer.tiles_offset, tile n is
+// (Sprite.image_offset, frame n at n x w x h pixels) or as the tiles of a tile layer (TileLayer.tiles_offset, tile n is
 // frame n; tile 0 is the empty tile a tile map never draws). The bytes are the
 // same either way. An animation shows frames of an image in turn; with a tile
 // (1 on) it is also a tile animation: wherever a tile map places that tile,
@@ -56,7 +55,7 @@ export function newAnim(name = 'anim', image = 0, entries = [{ frame: 0, ticks: 
   return { name, image, tile, flags, entries: entries.map((e) => ({ frame: e.frame, ticks: e.ticks })) };
 }
 
-// The tile size an image can be used as tiles with, 8 or 16; 0 if it cannot (tiles are square, 8 or 16 pixels).
+// The 8↔16 sheet conversion preset. All image sizes are valid tile dimensions.
 export const tileSizeOf = (img) => (img && img.w === img.h && (img.w === 8 || img.w === 16) ? img.w : 0);
 
 // What the editor starts with: the default palette in bank 0, a 16 x 16 image of one frame and
@@ -64,7 +63,7 @@ export const tileSizeOf = (img) => (img && img.w === img.h && (img.w === 8 || im
 export function newGraphics() {
   return { name: 'Untitled', auth: '', desc: '', licn: '', tver: '', date: null,
     palFirst: 0, banks: [defaultPalette()],
-    images: [newImage('sprite'), newImage('tiles', { w: 8, h: 8, frames: 16 })], anims: [],
+    images: [newImage('Image 0'), newImage('Image 1', { w: 8, h: 8, frames: 16 })], anims: [],
     image: null, editor: {}, extra: [] };
 }
 

@@ -62,7 +62,7 @@ repository's `docs/graphics-format.md`, with its chunks in
 The editor writes `DVER` 2, where sprites and tiles are one kind of asset:
 an **image** (`PIXL` chunk) of one or more frames of the same size, format
 and bank, with an origin. Whether an image is a sprite or a tile set is the
-game's choice when it loads it: an 8 × 8 or 16 × 16 image can be used as
+game's choice. Any image from 1 to 256 pixels per side can supply
 tiles, frame n being tile n (tile 0 is the empty tile a tile map shows as
 nothing). A `PIXL` chunk is laid out as version 1's `SPRT` was: a 16-byte
 name, width and height (uint16), format and bank (uint8), the frame count

@@ -71,7 +71,7 @@ base64 or data URLs.
 
 **Describe the graphics file.** Reads only.
 
-Returns the graphics file: its name, author, description, licence, version and date; the palette banks; every image (format, width and height in pixels, bank, number of frames, origin, and tileSize 8 or 16 when it can be used as tiles, else null) and animation (image, tile it animates or 0, loop, ping-pong, entries of frame and ticks of 1/60 s); and what the editor has selected. An image is one kind of picture that a game uses as a sprite or, when it is 8 x 8 or 16 x 16, as tiles (frame n is tile n; tile 0 is the empty tile). Everything is numbered from 0.
+Returns the graphics file: its name, author, description, licence, version and date; the palette banks; every image (format, width and height in pixels, bank, number of frames, origin, and tileSize 8 or 16 when the sheet conversion preset applies, else null) and animation (image, tile it animates or 0, loop, ping-pong, entries of frame and ticks of 1/60 s); and what the editor has selected. An image is one kind of picture that a game uses as a sprite or as tiles at its own frame dimensions (frame n is tile n; tile 0 is the empty tile). Everything is numbered from 0.
 
 No input: `{}`.
 
@@ -168,7 +168,7 @@ Sets the number of the file's first bank (usually 0); the other banks follow it,
 
 **Add an image.** Changes the graphics file: one undo step.
 
-Adds an image at the end of the list, with transparent frames, and selects it. An image is frames of width x height pixels (1 to 256 each way) that a game uses as a sprite or, when it is 8 x 8 or 16 x 16, as tiles (frame n is tile n, and tile 0 is the empty tile a tile map never draws). An INDEXED8 image draws with a palette bank (the selected one if left out; a graphics file without a palette gets the default bank 0). Returns its number.
+Adds an image at the end of the list, with transparent frames, and selects it. An image is frames of width x height pixels (1 to 256 each way) that a game uses as a sprite or as tiles at its own frame dimensions (frame n is tile n, and tile 0 is the empty tile a tile map never draws). An INDEXED8 image draws with a palette bank (the selected one if left out; a graphics file without a palette gets the default bank 0). Returns its number.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -489,7 +489,7 @@ Opens a .rgfx file given as base64 or a data URL. In the page with a project ope
 
 **Import a PNG picture.** Changes the graphics file: one undo step.
 
-Cuts a PNG picture into frames, left to right then top to bottom, as Import PNG does. into: "newImage" (frames of frameWidth x frameHeight pixels, or the picture split across x down; a strip of square frames if left out) or "image" (frames at the image's own size, added, or with replace instead of its frames). For tiles, cut 8 x 8 or 16 x 16 frames with emptyFirst, so tile 0 stays the empty tile. INDEXED8 colours are matched to a bank (colours "bank") or a new bank of the picture's own colours is made (colours "new", new images only); a palette PNG whose palette is the bank's keeps its colour numbers. skipEmpty leaves out wholly transparent frames, dedupe repeated ones. Returns what was made.
+Cuts a PNG picture into frames, left to right then top to bottom, as Import PNG does. into: "newImage" (frames of frameWidth x frameHeight pixels, or the picture split across x down; a strip of square frames if left out) or "image" (frames at the image's own size, added, or with replace instead of its frames). For tiles, use emptyFirst, so tile 0 stays the empty tile. INDEXED8 colours are matched to a bank (colours "bank") or a new bank of the picture's own colours is made (colours "new", new images only); a palette PNG whose palette is the bank's keeps its colour numbers. skipEmpty leaves out wholly transparent frames, dedupe repeated ones. Returns what was made.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |

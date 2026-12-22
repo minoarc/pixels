@@ -690,10 +690,10 @@ function renderProps() {
       ${a.format === IDX ? `<label>Bank</label><select data-f="bank">${bankOptions(a.bank)}</select>` : ''}
       <label>Size</label><span class="pair"><input type="number" data-f="w" min="1" max="256" value="${a.w}"> × <input type="number" data-f="h" min="1" max="256" value="${a.h}"></span>
       <label>Frames</label><span class="pair"><input type="number" data-f="count" min="1" max="${S.MAX_FRAMES}" value="${a.frames.length}"> frame ${ui.frame} shown</span>
-      ${ts ? `<label>Tile size</label><select data-f="tilesize"><option value="8"${ts === 8 ? ' selected' : ''}>8 × 8</option><option value="16"${ts === 16 ? ' selected' : ''}>16 × 16</option></select>` : ''}
+      ${ts ? `<label title="Join or split frames between 8×8 and 16×16">Re-cut frames</label><select data-f="tilesize"><option value="8"${ts === 8 ? ' selected' : ''}>8 × 8</option><option value="16"${ts === 16 ? ' selected' : ''}>16 × 16</option></select>` : ''}
       <label>Origin</label><span class="pair"><input type="number" data-f="ox" min="-32768" max="32767" value="${a.ox}"> , <input type="number" data-f="oy" min="-32768" max="32767" value="${a.oy}"></span>
       </div><div class="row"><button data-act="dedupe" title="Leave out frames that repeat an earlier one">Deduplicate frames</button></div>
-      <p class="help">${ts ? `Usable as tiles: frame n is tile n, and frame 0 is the empty tile a tile map shows as nothing. ` : ''}Whether an image is a sprite or tiles is the game's choice.
+      <p class="help">Any image can supply sprites or tiles. Layers uses the frame dimensions as the cell size. Frame 0 is empty on a map.
         The origin (hot spot, <kbd>H</kbd>) is where the game places a sprite: feet, centre. <kbd>S</kbd> shows all frames as a sheet.</p>`;
   } else {
     const im = P.images[a.image];
@@ -1293,8 +1293,8 @@ const HELP_TABS = {
       giving it another bank recolours it without changing its pixels.</p>
     <p><b>Images</b> are 1-256 pixels each way, with up to 65535 frames of that size; the strip below the canvas adds, copies,
       deletes and moves frames, and animations keep showing the same pictures. Whether an image is a <b>sprite</b> or <b>tiles</b>
-      is the game's choice when it loads it: an 8 × 8 or 16 × 16 image can be used as tiles, frame n being tile n and frame 0 the
-      empty tile a tile map shows as nothing (▦ in the list marks such an image of several frames). Changing the tile size joins frames four by four, or cuts each into four.
+      is the game's choice. Each frame can be a tile, including rectangular frames. Frame 0 is empty on a map.
+      Re-cut frames joins four 8 × 8 frames into one 16 × 16 frame or splits one into four.
       <b>Deduplicate</b> leaves out frames equal to an earlier one (numbers after them change).</p>
     <p><b>Animations</b> show an image's frames in entries, each for a number of ticks (1/60 s), looping, ping-pong, or stopping
       on the last; the preview plays them at that speed. An animation that <b>animates a tile</b> is a tile animation, as water or
@@ -1512,7 +1512,7 @@ async function startProjects() {
     if (!rec) {
       file = { id: M.newId(), created: Date.now() };
       await storeNow();
-      status(asked ? `A new graphics file in ${project.name}: draw on the sprite image, or pick the tiles image on the left. F1 for help.`
+      status(asked ? `A new graphics file in ${project.name}: choose an image on the left and set its size and frame count. F1 for help.`
         : `There is no graphics file ${id} in ${project.name}; started a new one.`, !asked);
     }
     M.listen(fromOtherTab);

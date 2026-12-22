@@ -115,8 +115,8 @@ const b64 = (bytes) => Buffer.from(bytes).toString('base64');
   const { host, m: m0 } = fresh(), m = track(m0);
   const p0 = await m.getGraphics({});
   check(p0.name === 'Untitled' && p0.firstBank === 0 && same(p0.banks, [{ bank: 0, usedBy: 2 }]), 'getGraphics: a new graphics file');
-  check(same(p0.images, [{ index: 0, name: 'sprite', format: 'INDEXED8', width: 16, height: 16, bank: 0, frames: 1, originX: 0, originY: 0, tileSize: 16 },
-    { index: 1, name: 'tiles', format: 'INDEXED8', width: 8, height: 8, bank: 0, frames: 16, originX: 0, originY: 0, tileSize: 8 }]), 'getGraphics: its two images');
+  check(same(p0.images, [{ index: 0, name: 'Image 0', format: 'INDEXED8', width: 16, height: 16, bank: 0, frames: 1, originX: 0, originY: 0, tileSize: 16 },
+    { index: 1, name: 'Image 1', format: 'INDEXED8', width: 8, height: 8, bank: 0, frames: 16, originX: 0, originY: 0, tileSize: 8 }]), 'getGraphics: its two images');
   check(same(p0.selection, { kind: 'image', index: 0, frame: 0, entry: 0, bank: 0 }), 'getGraphics: the selection');
   check(!('tileSets' in p0) && !('sprites' in p0), 'getGraphics: no tile sets or sprites any more');
   const info = await m.setGraphicsInfo({ name: 'Hero graphics', author: 'Someone', description: 'A test', licence: 'CC-BY-4.0', version: '1.2', date: '2026-12-15' });
@@ -176,7 +176,7 @@ const b64 = (bytes) => Buffer.from(bytes).toString('base64');
   const { host, m: m0 } = fresh(), m = track(m0);
   const hero = await m.addImage({ name: 'hero', width: 8, height: 4, frames: 2, originX: 4, originY: 3 });
   check(hero.index === 2 && host.selection().index === 2, 'addImage selects it');
-  check(same((await m.getGraphics()).images[2], { index: 2, name: 'hero', format: 'INDEXED8', width: 8, height: 4, bank: 0, frames: 2, originX: 4, originY: 3, tileSize: null }), 'addImage: what was asked; not usable as tiles');
+  check(same((await m.getGraphics()).images[2], { index: 2, name: 'hero', format: 'INDEXED8', width: 8, height: 4, bank: 0, frames: 2, originX: 4, originY: 3, tileSize: null }), 'addImage: what was asked; no sheet conversion preset');
   const argb = await m.addImage({ format: 'ARGB8888' });
   check(host.graphics().images[argb.index].format === S.VFMT_ARGB8888 && host.graphics().images[argb.index].name === 'image', 'addImage: ARGB8888, its name');
   check((await m.addImage({})).name === 'image 2', 'addImage: a numbered name when taken');
